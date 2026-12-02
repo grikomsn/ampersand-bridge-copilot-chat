@@ -31,7 +31,12 @@ test("pins an unlisted current value above the vetted list", () => {
 });
 
 test("retired models are absent from inline-completion choices", () => {
-  for (const id of ["deepseek-ai/deepseek-v4-flash", "moonshotai/kimi-k2.7-code", "zai-org/glm-5.2"]) {
+  for (const id of [
+    "deepseek-ai/deepseek-v4-flash",
+    "moonshotai/kimi-k2.7-code",
+    "zai-org/glm-5.2",
+    "motif-technologies/motif-3",
+  ]) {
     assert.equal(INLINE_MODEL_CANDIDATES.some((candidate) => candidate.id === id), false, id);
   }
 });

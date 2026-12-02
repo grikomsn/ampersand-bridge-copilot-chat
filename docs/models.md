@@ -13,7 +13,7 @@ the hosted catalog snapshot; live values always win over bundled rows, and
 models.dev metadata fills gaps for unknown models without ever widening an
 authoritative live effort list.
 
-Snapshot checked against the hosted catalog on 2026-11-25.
+Snapshot checked against the hosted catalog on 2026-12-02.
 | Model | ID | Context | Max output | Image input | Reasoning efforts (default) |
 |---|---|---|---|---|---|
 | GPT OSS 120B | `openai/gpt-oss-120b` | 131K | 32K | — | low / medium / high (medium) |
@@ -25,10 +25,10 @@ Snapshot checked against the hosted catalog on 2026-11-25.
 | GLM 5.3 | `zai-org/glm-5.3` | 1M | 131K | — | low / high / max (max) |
 | Gemma 4 31B IT | `google/gemma-4-31b-it` | 262K | 32K | ✓ | none / high (none) |
 | Qwen 3.8 27B | `qwen/qwen3.8-27b` | 262K | 32K | ✓ | none / low / medium / xhigh (xhigh) |
-| Motif 3 | `motif-technologies/motif-3` | 262K | 262K | — | none / high (high) |
 | Muse Spark Open | `meta/muse-spark-open` | 1M | 922K | ✓ | low / medium / high / xhigh (xhigh) |
+| Amazon Ergo | `amazon-fmr/ergo` | 1M | 131K | — | none / max (max) |
 
-DeepSeek V4 Flash, Kimi K2.7 Code, and GLM 5.2 were removed ahead of their 2026-10-27 end of support, DeepSeek V4.1 Flash after its 2026-11-06 end of support, Qwen 3.6 27B ahead of its 2026-12-02 end of support, and DeepSeek V4 Pro ahead of its 2026-12-02 end of support. The recommended replacements are DeepSeek V4.1 Flash 1017 for DeepSeek flash models, DeepSeek V4 Pro 0813 for DeepSeek V4 Pro, Kimi K3 for Kimi, GLM 5.3 Flash for GLM, and Qwen 3.8 27B for Qwen. The extension filters the retired ids out of the picker, the inline-suggestion candidate list, and persisted per-credential snapshots rather than offering a model that no longer works.
+DeepSeek V4 Flash, Kimi K2.7 Code, and GLM 5.2 were removed ahead of their 2026-10-27 end of support, DeepSeek V4.1 Flash after its 2026-11-06 end of support, Qwen 3.6 27B and DeepSeek V4 Pro ahead of their 2026-12-02 end of support, and Motif 3 ahead of its 2026-12-17 end of support. The recommended replacements are DeepSeek V4.1 Flash 1017 for DeepSeek flash models, DeepSeek V4 Pro 0813 for DeepSeek V4 Pro, Kimi K3 for Kimi, GLM 5.3 Flash for GLM, and Qwen 3.8 27B for Qwen; the service named no successor for Motif 3, so it simply leaves the picker. The extension filters the retired ids out of the picker, the inline-suggestion candidate list, and persisted per-credential snapshots rather than offering a model that no longer works.
 
 ## Reasoning efforts
 
@@ -63,8 +63,8 @@ picker's price labels; live catalog pricing wins when present:
 | `zai-org/glm-5.3` | $1.00 | $0.30 | $4.00 |
 | `google/gemma-4-31b-it` | $0.20 | $0.05 | $0.50 |
 | `qwen/qwen3.8-27b` | $0.40 | $0.20 | $3.00 |
-| `motif-technologies/motif-3` | $0.50 | $0.20 | $2.00 |
 | `meta/muse-spark-open` | $1.25 | $0.15 | $4.25 |
+| `amazon-fmr/ergo` | $1.00 | $0.03 | $3.00 |
 
 The resync automation (`scripts/refresh-models.mjs`, weekly workflow when
 configured) reports drift against the live catalog and models.dev and opens a
