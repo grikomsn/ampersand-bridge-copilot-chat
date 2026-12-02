@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.3
+
+### Patch Changes
+
+- 5eacad8: Add Amazon Ergo to the bundled catalog and retire Motif 3 ahead of its 2026-12-17 end of support.
+- a3c6d15: Resync bundled model metadata with the live hosted catalog (contexts, output limits, image input, reasoning efforts, and USD pricing).
+
 ## 2.1.2
 
 ### Patch Changes
