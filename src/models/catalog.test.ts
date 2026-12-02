@@ -31,6 +31,7 @@ test("drops models whose support has ended", () => {
     "zai-org/glm-5.2",
     "qwen/qwen3.6-27b",
     "deepseek-ai/deepseek-v4-pro",
+    "motif-technologies/motif-3",
   ]) {
     assert.equal(isRetiredModel(retired), true, retired);
     assert.deepEqual(orderModels([retired]), [], retired);
@@ -57,6 +58,7 @@ test("keeps retired models out of the bundled fallback catalog", () => {
     "zai-org/glm-5.2",
     "qwen/qwen3.6-27b",
     "deepseek-ai/deepseek-v4-pro",
+    "motif-technologies/motif-3",
   ]) {
     assert.equal(FALLBACK_MODELS.includes(retired as never), false, retired);
     assert.equal(FALLBACK_MODEL_METADATA.some((model) => model.id === retired), false, retired);
@@ -172,6 +174,25 @@ test("mirrors the 2026-11-05 hosted catalog additions", () => {
     orderModels(["moonshotai/kimi-k3.1-pro", "moonshotai/kimi-k3"]),
     ["moonshotai/kimi-k3", "moonshotai/kimi-k3.1-pro"],
   );
+});
+
+test("mirrors the 2026-12-02 hosted catalog additions", () => {
+  assert.deepEqual(getModelMetadata("amazon-fmr/ergo"), {
+    id: "amazon-fmr/ergo",
+    name: "Amazon Ergo",
+    version: "unknown",
+    contextLength: 1_048_576,
+    maxOutputTokens: 131_072,
+    imageInput: false,
+    toolCalling: true,
+    reasoningEfforts: ["none", "max"],
+    defaultReasoningEffort: "max",
+    cost: { input: 1, cacheRead: 0.03, output: 3 },
+  });
+  // The live catalog now schedules Motif 3 for end of support, so it leaves
+  // the bundled catalog and the picker even though the service still serves it.
+  assert.equal(isRetiredModel("motif-technologies/motif-3"), true);
+  assert.equal(FALLBACK_MODELS.includes("motif-technologies/motif-3" as never), false);
 });
 
 test("uses exactly the discovered catalog and advertised metadata", () => {

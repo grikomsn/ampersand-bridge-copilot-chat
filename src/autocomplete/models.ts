@@ -12,8 +12,10 @@
  *
  * Models whose support has ended (`deepseek-ai/deepseek-v4-flash`,
  * `deepseek-ai/deepseek-v4.1-flash`, `moonshotai/kimi-k2.7-code`,
- * `zai-org/glm-5.2`, `qwen/qwen3.6-27b`, `deepseek-ai/deepseek-v4-pro`) are
- * not offered; their replacements are listed instead.
+ * `zai-org/glm-5.2`, `qwen/qwen3.6-27b`, `deepseek-ai/deepseek-v4-pro`,
+ * `motif-technologies/motif-3`) are not offered; their replacements are listed
+ * instead. Amazon Ergo is deliberately absent until it is measured, because
+ * every badge here reports a measured TTFB.
  *
  * Pure and unit-tested.
  */
@@ -41,11 +43,6 @@ export const INLINE_MODEL_CANDIDATES: readonly InlineModelCandidate[] = [
     id: "zai-org/glm-5.3",
     badge: "measured ~0.6s TTFB",
     detail: "GLM model; reasoning runs at its lightest supported effort.",
-  },
-  {
-    id: "motif-technologies/motif-3",
-    badge: "measured ~0.6s TTFB",
-    detail: "Motif chat model; slower first token than the flash tiers.",
   },
   {
     id: "zai-org/glm-5.3-flash",
