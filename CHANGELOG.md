@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.5
+
+### Patch Changes
+
+- 9cb0ddf: Keep the release workflow publishing with changesets/action v2 (renamed `version-script`, `commit-message`, `pr-title`, and `push-with-git-cli` inputs plus the `has-changesets` output), and bump `@vscode/vsce` to 4.1.1.
+
 ## 2.1.4
 
 ### Patch Changes
