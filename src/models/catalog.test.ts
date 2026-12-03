@@ -21,6 +21,21 @@ test("accepts Ampersand Bridge chat model IDs and excludes non-chat families", (
   assert.equal(isAmpersandChatModel("multilingual-e5-large-instruct"), true);
   assert.equal(isAmpersandChatModel("text-embedding-3-large"), false);
   assert.equal(isAmpersandChatModel("image/generator"), false);
+  // A speech-to-text model advertises `chat` and answers chat completions, so
+  // only its id family keeps it out of the picker.
+  for (const speech of [
+    "nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b",
+    "openai/whisper-large-v3",
+    "acme/asr-turbo",
+    "acme/voice-1",
+    "acme/audio-encoder",
+  ]) {
+    assert.equal(isAmpersandChatModel(speech), false, speech);
+    assert.deepEqual(orderModels([speech]), [], speech);
+    assert.deepEqual(orderModelMetadata([{ id: speech, capabilities: ["chat", "reasoning", "audio"] }]), [], speech);
+  }
+  // Chat ids that merely contain a similar word stay in the picker.
+  assert.equal(isAmpersandChatModel("acme/transcriptionist-chat"), true);
 });
 
 test("drops models whose support has ended", () => {

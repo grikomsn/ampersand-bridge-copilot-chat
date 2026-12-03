@@ -7,10 +7,36 @@ test("reports additions, absent IDs, and changed fields without changing the inp
   const live = [{ id: "same", maxOutputTokens: 20, cost: { output: 2, input: 1 } }, { id: "new" }];
   const before = structuredClone(bundled);
   assert.deepEqual(compareCatalogs(bundled, live), {
-    added: ["new"], absent: ["old"],
+    added: ["new"], filtered: [], retired: [],
+    absent: ["old"],
     changes: [{ id: "same", field: "maxOutputTokens", before: 10, after: 20 }],
   });
   assert.deepEqual(bundled, before);
+});
+
+test("separates new non-chat and retired ids from ids needing review", () => {
+  const classify = (id) => /transcribe|embed/.test(id) ? "non-chat" : id.includes("motif") ? "retired" : "chat";
+  const comparison = compareCatalogs(
+    [{ id: "acme/chat-model" }],
+    [
+      { id: "acme/chat-model" },
+      { id: "acme/new-chat" },
+      { id: "nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b" },
+      { id: "acme/text-embedding-3-large" },
+      { id: "motif-technologies/motif-3" },
+    ],
+    classify,
+  );
+  assert.deepEqual(comparison.added, ["acme/new-chat"]);
+  assert.deepEqual(comparison.filtered, [
+    "acme/text-embedding-3-large",
+    "nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b",
+  ]);
+  assert.deepEqual(comparison.retired, ["motif-technologies/motif-3"]);
+  const report = formatReport(comparison, "https://api.aiand.com/v1/models", "2026-12-03");
+  assert.match(report, /New IDs: acme\/new-chat/);
+  assert.match(report, /New non-chat IDs filtered from the picker: acme\/text-embedding-3-large, nvidia\/nvidia-nemotron-3\.5-transcribe-30b-a4b/);
+  assert.match(report, /Retired IDs still served: motif-technologies\/motif-3/);
 });
 
 test("writes a complete report after comparison and escapes external Markdown cells", () => {

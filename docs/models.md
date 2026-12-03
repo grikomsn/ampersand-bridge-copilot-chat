@@ -3,9 +3,15 @@
 Model discovery is live-first against the ai& service: `GET /v1/models` is
 authoritative for every native provider entry, filtered to chat-capable hosted
 models, and cached per credential for `ampersandBridge.catalogCacheMinutes`
-(default 5). Successful snapshots persist to workspace storage so the picker
-survives unavailable refreshes. A key the service refuses (HTTP 401/403) lists
-no models at all, because every request would fail.
+(default 5). Non-chat families are excluded by id — embedding, rerank, point,
+image and video generators, and speech-to-text models (`audio`, `voice`,
+`transcribe`, `asr`, `whisper`). A speech-to-text model can still answer
+`/v1/chat/completions` and advertises `chat` in its capability list, so the id
+family, not the capability list, is what keeps it out of the picker. Successful
+snapshots persist to workspace storage so the picker survives unavailable
+refreshes, and a snapshot that predates a filter change drops the excluded ids
+without discarding the rest of the list. A key the service refuses (HTTP
+401/403) lists no models at all, because every request would fail.
 
 When discovery is unavailable, the picker falls back to the bundled catalog
 below. Contexts, output ceilings, image input, and reasoning efforts come from

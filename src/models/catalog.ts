@@ -147,9 +147,18 @@ export const FALLBACK_MODEL_METADATA: readonly AmpersandModelMetadata[] = [
 const PREFERRED_ORDER = new Map<string, number>(FALLBACK_MODELS.map((id, index) => [id, index]));
 const FALLBACK_METADATA_BY_ID = new Map(FALLBACK_MODEL_METADATA.map((metadata) => [metadata.id, metadata]));
 
+/**
+ * Whether a hosted model id belongs in the chat picker. Non-chat families are
+ * excluded by name: embedding/rerank/point models, image and video generators,
+ * and speech-to-text models (`audio`, `voice`, `transcribe`, `asr`, `whisper`).
+ * A speech-to-text model can still answer `/v1/chat/completions` and advertises
+ * `chat` in its capability list, so capabilities alone cannot separate it from
+ * a chat model; the id family is the reliable signal.
+ */
 export function isAmpersandChatModel(id: string): boolean {
   const value = id.trim().toLowerCase();
-  return Boolean(value) && !/(?:^|[-/])(point|embed(?:ding)?s?|image|video|audio|voice|rerank)(?:[-/.]|$)/.test(value);
+  return Boolean(value)
+    && !/(?:^|[-/])(point|embed(?:ding)?s?|image|video|audio|voice|rerank|transcribe|asr|whisper)(?:[-/.]|$)/.test(value);
 }
 
 /** Whether the hosted model id reaches its end of support and leaves the picker. */
