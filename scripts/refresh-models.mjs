@@ -10,12 +10,21 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
 const fields = ["contextLength", "maxOutputTokens", "imageInput", "toolCalling", "reasoningEfforts", "defaultReasoningEffort", "cost"];
 
-/** Compares normalized public metadata without writing source files or opening a PR. */
-export function compareCatalogs(bundled, live) {
+/**
+ * Compares normalized public metadata without writing source files or opening
+ * a PR. `classify` returns `"chat"`, `"non-chat"`, or `"retired"` for an id the
+ * snapshot does not bundle, so the report separates an id that needs maintainer
+ * review from one the picker already filters out or has retired.
+ */
+export function compareCatalogs(bundled, live, classify = () => "chat") {
   const baseline = new Map(bundled.map((model) => [model.id, model]));
   const discovered = new Map(live.map((model) => [model.id, model]));
+  const unlisted = live.filter((model) => !baseline.has(model.id));
+  const bucket = (kind) => unlisted.filter((model) => classify(model.id) === kind).map((model) => model.id).sort();
   return {
-    added: live.filter((model) => !baseline.has(model.id)).map((model) => model.id).sort(),
+    added: bucket("chat"),
+    filtered: bucket("non-chat"),
+    retired: bucket("retired"),
     absent: bundled.filter((model) => !discovered.has(model.id)).map((model) => model.id).sort(),
     changes: live.flatMap((model) => {
       const previous = baseline.get(model.id);
@@ -40,6 +49,8 @@ export function formatReport(comparison, source, date) {
     "New or absent IDs require maintainer review; this command never edits source or creates a PR.",
     "",
     `New IDs: ${comparison.added.map(cell).join(", ") || "none"}`,
+    `New non-chat IDs filtered from the picker: ${comparison.filtered?.map(cell).join(", ") || "none"}`,
+    `Retired IDs still served: ${comparison.retired?.map(cell).join(", ") || "none"}`,
     `Bundled IDs absent from the public catalog: ${comparison.absent.map(cell).join(", ") || "none"}`,
     "",
     ...(rows.length ? ["| Model | Field | Bundled | Public |", "| --- | --- | --- | --- |", ...rows]
@@ -203,10 +214,21 @@ export async function main(args = process.argv.slice(2)) {
     else throw new Error("Usage: npm run refresh-models -- [--check] [--apply] [--pr] [--report-file path]");
   }
   const date = new Date().toISOString().slice(0, 10);
-  const { FALLBACK_MODEL_METADATA, FALLBACK_MODELS, modelCatalogFromApi } = requireBundled("out/models/catalog.js");
+  const { FALLBACK_MODEL_METADATA, FALLBACK_MODELS, isAmpersandChatModel, isRetiredModel, modelCatalogFromApi } =
+    requireBundled("out/models/catalog.js");
   const { AMPERSAND_ENDPOINTS } = requireBundled("out/transport/protocol.js");
-  const live = modelCatalogFromApi(await fetchCatalog(undefined, FALLBACK_MODELS));
-  const comparison = compareCatalogs(FALLBACK_MODEL_METADATA, live);
+  const livePayload = await fetchCatalog(undefined, FALLBACK_MODELS);
+  const live = modelCatalogFromApi(livePayload);
+  // Discovery drops non-chat families, but the report must still name a newly
+  // listed one. Compare against every advertised id, using normalized metadata
+  // where discovery kept it.
+  const listed = new Map(live.map((model) => [model.id, model]));
+  for (const model of livePayload.data) {
+    const id = typeof model?.id === "string" ? model.id.trim().toLowerCase() : "";
+    if (id && !listed.has(id)) listed.set(id, { id });
+  }
+  const comparison = compareCatalogs(FALLBACK_MODEL_METADATA, [...listed.values()], (id) =>
+    isRetiredModel(id) ? "retired" : isAmpersandChatModel(id) ? "chat" : "non-chat");
   let report = formatReport(comparison, AMPERSAND_ENDPOINTS.models, date);
   if (apply && (comparison.changes.length)) {
     applyToSourceTree(live, date);
