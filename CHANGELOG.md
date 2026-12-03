@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.4
+
+### Patch Changes
+
+- e0ce0df: Keep speech-to-text models out of the chat picker and drop them from persisted catalog snapshots.
+
 ## 2.1.3
 
 ### Patch Changes
