@@ -58,7 +58,7 @@ const FALLBACK_REASONING_EFFORTS: Readonly<Record<string, {
   "google/gemma-4-31b-it": { efforts: ["none", "high"], defaultEffort: "none" },
   "qwen/qwen3.8-27b": { efforts: ["none", "low", "medium", "xhigh"], defaultEffort: "xhigh" },
   "meta/muse-spark-open": { efforts: ["low", "medium", "high", "xhigh"], defaultEffort: "xhigh" },
-  "amazon-fmr/ergo": { efforts: ["none", "max"], defaultEffort: "max" },
+  "amazon-fmr/ergo": { efforts: ["max"], defaultEffort: "max" },
 };
 
 export interface AmpersandModelMetadata {
@@ -131,15 +131,15 @@ const VENDOR_LABELS: Readonly<Record<string, string>> = {
 };
 
 export const FALLBACK_MODEL_METADATA: readonly AmpersandModelMetadata[] = [
-  model("openai/gpt-oss-120b", 131_072, 32768),
-  model("deepseek-ai/deepseek-v4.1-flash-1017", 1_048_576, 384_000, true),
-  model("deepseek-ai/deepseek-v4-pro-0813", 1_048_576, 384_000),
-  model("moonshotai/kimi-k3", 1_048_576, 131_072, true),
-  model("moonshotai/kimi-k3.1-pro", 1_048_576, 131_072, true),
+  model("openai/gpt-oss-120b", 131_072, 131_072),
+  model("deepseek-ai/deepseek-v4.1-flash-1017", 1_048_576, 393_216, true),
+  model("deepseek-ai/deepseek-v4-pro-0813", 1_048_576, 393_216),
+  model("moonshotai/kimi-k3", 1_048_576, 1_048_576, true),
+  model("moonshotai/kimi-k3.1-pro", 1_048_576, 1_048_576, true),
   model("zai-org/glm-5.3-flash", 1_048_550, 131_072, true),
   model("zai-org/glm-5.3", 1_048_576, 131_072),
-  model("google/gemma-4-31b-it", 262_144, 32768, true),
-  model("qwen/qwen3.8-27b", 262_144, 32768, true),
+  model("google/gemma-4-31b-it", 262_144, 262_144, true),
+  model("qwen/qwen3.8-27b", 262_144, 131_072, true),
   model("meta/muse-spark-open", 1_048_576, 943_718, true),
   model("amazon-fmr/ergo", 1_048_576, 131_072),
 ];
