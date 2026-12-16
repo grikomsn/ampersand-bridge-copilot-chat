@@ -36,6 +36,7 @@ test("retired models are absent from inline-completion choices", () => {
     "moonshotai/kimi-k2.7-code",
     "zai-org/glm-5.2",
     "motif-technologies/motif-3",
+    "moonshotai/kimi-k3",
   ]) {
     assert.equal(INLINE_MODEL_CANDIDATES.some((candidate) => candidate.id === id), false, id);
   }

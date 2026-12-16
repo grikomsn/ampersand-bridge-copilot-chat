@@ -88,6 +88,7 @@ test("moves retired inline model ids to the default and keeps the rest", () => {
   assert.equal(inlineModelId("deepseek-ai/deepseek-v4.1-flash"), DEFAULT_INLINE_MODEL);
   assert.equal(inlineModelId("moonshotai/kimi-k2.7-code"), DEFAULT_INLINE_MODEL);
   assert.equal(inlineModelId("zai-org/glm-5.2"), DEFAULT_INLINE_MODEL);
+  assert.equal(inlineModelId("moonshotai/kimi-k3"), DEFAULT_INLINE_MODEL);
   assert.equal(inlineModelId("google/gemma-4-31b-it"), "google/gemma-4-31b-it");
   assert.equal(inlineModelId("zai-org/glm-5.3-flash"), "zai-org/glm-5.3-flash");
 });

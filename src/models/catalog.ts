@@ -5,8 +5,8 @@ import type { ReasoningEffort } from "./options";
 export const FALLBACK_MODELS = [
   "openai/gpt-oss-120b",
   "deepseek-ai/deepseek-v4.1-flash-1017",
+  "deepseek-ai/deepseek-v4.1-flash-1214",
   "deepseek-ai/deepseek-v4-pro-0813",
-  "moonshotai/kimi-k3",
   "moonshotai/kimi-k3.1-pro",
   "zai-org/glm-5.3-flash",
   "zai-org/glm-5.3",
@@ -25,8 +25,8 @@ export const DEFAULT_MAX_OUTPUT_TOKENS = 131_072;
  * (2026-10-27), Kimi K2.7 Code → Kimi K3, GLM 5.2 → GLM 5.3 Flash (both
  * 2026-10-27), DeepSeek V4.1 Flash → DeepSeek V4.1 Flash 1017 (2026-11-06),
  * Qwen 3.6 27B → Qwen 3.8 27B (2026-12-02), DeepSeek V4 Pro →
- * DeepSeek V4 Pro 0813 (2026-12-02), and Motif 3 (2026-12-17, no named
- * replacement).
+ * DeepSeek V4 Pro 0813 (2026-12-02), Motif 3 (2026-12-17, no named
+ * replacement), and Kimi K3 → Kimi K3.1 Pro (2027-01-05).
  */
 const RETIRED_MODEL_IDS: ReadonlySet<string> = new Set([
   "deepseek-ai/deepseek-v4-flash",
@@ -36,6 +36,7 @@ const RETIRED_MODEL_IDS: ReadonlySet<string> = new Set([
   "qwen/qwen3.6-27b",
   "deepseek-ai/deepseek-v4-pro",
   "motif-technologies/motif-3",
+  "moonshotai/kimi-k3",
 ]);
 
 /**
@@ -50,8 +51,8 @@ const FALLBACK_REASONING_EFFORTS: Readonly<Record<string, {
 }>> = {
   "openai/gpt-oss-120b": { efforts: ["low", "medium", "high"], defaultEffort: "medium" },
   "deepseek-ai/deepseek-v4.1-flash-1017": { efforts: ["none", "low", "high", "xhigh", "max"], defaultEffort: "high" },
+  "deepseek-ai/deepseek-v4.1-flash-1214": { efforts: ["none", "low", "high", "xhigh", "max"], defaultEffort: "high" },
   "deepseek-ai/deepseek-v4-pro-0813": { efforts: ["none", "high", "max"], defaultEffort: "high" },
-  "moonshotai/kimi-k3": { efforts: ["low", "high", "max"], defaultEffort: "max" },
   "moonshotai/kimi-k3.1-pro": { efforts: ["low", "high", "max"], defaultEffort: "high" },
   "zai-org/glm-5.3-flash": { efforts: ["low", "high", "max"], defaultEffort: "max" },
   "zai-org/glm-5.3": { efforts: ["low", "high", "max"], defaultEffort: "max" },
@@ -108,8 +109,8 @@ export interface AmpersandApiModel {
 const OFFICIAL_MODEL_NAMES: Readonly<Record<string, string>> = {
   "openai/gpt-oss-120b": "GPT OSS 120B",
   "deepseek-ai/deepseek-v4.1-flash-1017": "DeepSeek V4.1 Flash 1017",
+  "deepseek-ai/deepseek-v4.1-flash-1214": "DeepSeek V4.1 Flash 1214",
   "deepseek-ai/deepseek-v4-pro-0813": "DeepSeek V4 Pro 0813",
-  "moonshotai/kimi-k3": "Kimi K3",
   "moonshotai/kimi-k3.1-pro": "Kimi K3.1 Pro",
   "zai-org/glm-5.3-flash": "GLM 5.3 Flash",
   "zai-org/glm-5.3": "GLM 5.3",
@@ -133,8 +134,8 @@ const VENDOR_LABELS: Readonly<Record<string, string>> = {
 export const FALLBACK_MODEL_METADATA: readonly AmpersandModelMetadata[] = [
   model("openai/gpt-oss-120b", 131_072, 131_072),
   model("deepseek-ai/deepseek-v4.1-flash-1017", 1_048_576, 393_216, true),
+  model("deepseek-ai/deepseek-v4.1-flash-1214", 1_048_576, 393_216, true),
   model("deepseek-ai/deepseek-v4-pro-0813", 1_048_576, 393_216),
-  model("moonshotai/kimi-k3", 1_048_576, 1_048_576, true),
   model("moonshotai/kimi-k3.1-pro", 1_048_576, 1_048_576, true),
   model("zai-org/glm-5.3-flash", 1_048_550, 131_072, true),
   model("zai-org/glm-5.3", 1_048_576, 131_072),

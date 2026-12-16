@@ -33,6 +33,7 @@ const RETIRED_INLINE_MODELS = new Set([
   "deepseek-ai/deepseek-v4.1-flash",
   "moonshotai/kimi-k2.7-code",
   "zai-org/glm-5.2",
+  "moonshotai/kimi-k3",
 ]);
 
 /** The configured inline model, with retired ids moved to the default. */

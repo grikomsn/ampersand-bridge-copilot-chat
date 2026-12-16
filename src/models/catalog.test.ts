@@ -47,6 +47,7 @@ test("drops models whose support has ended", () => {
     "qwen/qwen3.6-27b",
     "deepseek-ai/deepseek-v4-pro",
     "motif-technologies/motif-3",
+    "moonshotai/kimi-k3",
   ]) {
     assert.equal(isRetiredModel(retired), true, retired);
     assert.deepEqual(orderModels([retired]), [], retired);
@@ -55,7 +56,8 @@ test("drops models whose support has ended", () => {
   // Their replacements stay in the picker.
   for (const replacement of [
     "deepseek-ai/deepseek-v4.1-flash-1017",
-    "moonshotai/kimi-k3",
+    "deepseek-ai/deepseek-v4.1-flash-1214",
+    "moonshotai/kimi-k3.1-pro",
     "zai-org/glm-5.3-flash",
     "qwen/qwen3.8-27b",
     "deepseek-ai/deepseek-v4-pro-0813",
@@ -74,6 +76,7 @@ test("keeps retired models out of the bundled fallback catalog", () => {
     "qwen/qwen3.6-27b",
     "deepseek-ai/deepseek-v4-pro",
     "motif-technologies/motif-3",
+    "moonshotai/kimi-k3",
   ]) {
     assert.equal(FALLBACK_MODELS.includes(retired as never), false, retired);
     assert.equal(FALLBACK_MODEL_METADATA.some((model) => model.id === retired), false, retired);
@@ -105,18 +108,19 @@ test("formats model IDs for the VS Code picker", () => {
 test("provides documented fallback limits", () => {
   for (const id of [
     "deepseek-ai/deepseek-v4.1-flash-1017",
+    "deepseek-ai/deepseek-v4.1-flash-1214",
     "deepseek-ai/deepseek-v4-pro-0813",
-    "moonshotai/kimi-k3",
+    "moonshotai/kimi-k3.1-pro",
     "zai-org/glm-5.3",
   ]) {
     assert.equal(getModelMetadata(id).contextLength, 1_048_576);
   }
-  assert.equal(getModelMetadata("moonshotai/kimi-k3").imageInput, true);
+  assert.equal(getModelMetadata("moonshotai/kimi-k3.1-pro").imageInput, true);
   assert.equal(getModelMetadata("deepseek-ai/deepseek-v4.1-flash-1017").imageInput, true);
-  assert.equal(getModelMetadata("deepseek-ai/deepseek-v4.1-flash-1017").maxOutputTokens, 384_000);
+  assert.equal(getModelMetadata("deepseek-ai/deepseek-v4.1-flash-1017").maxOutputTokens, 393_216);
   assert.equal(getModelMetadata("zai-org/glm-5.3-flash").contextLength, 1_048_550);
   assert.equal(getModelMetadata("zai-org/glm-5.3-flash").defaultReasoningEffort, "max");
-  assert.equal(getModelMetadata("qwen/qwen3.8-27b").maxOutputTokens, 32_768);
+  assert.equal(getModelMetadata("qwen/qwen3.8-27b").maxOutputTokens, 131_072);
   assert.deepEqual(getModelMetadata("zai-org/glm-5.3"), {
     id: "zai-org/glm-5.3",
     name: "GLM 5.3",
@@ -134,7 +138,7 @@ test("provides documented fallback limits", () => {
     name: "Gemma 4 31B IT",
     version: "unknown",
     contextLength: 262_144,
-    maxOutputTokens: 32_768,
+    maxOutputTokens: 262_144,
     imageInput: true,
     toolCalling: true,
     reasoningEfforts: ["none", "high"],
@@ -151,7 +155,7 @@ test("mirrors the 2026-10-30 hosted catalog additions", () => {
     name: "DeepSeek V4.1 Flash 1017",
     version: "unknown",
     contextLength: 1_048_576,
-    maxOutputTokens: 384_000,
+    maxOutputTokens: 393_216,
     imageInput: true,
     toolCalling: true,
     reasoningEfforts: ["none", "low", "high", "xhigh", "max"],
@@ -178,7 +182,7 @@ test("mirrors the 2026-11-05 hosted catalog additions", () => {
     name: "Kimi K3.1 Pro",
     version: "unknown",
     contextLength: 1_048_576,
-    maxOutputTokens: 131_072,
+    maxOutputTokens: 1_048_576,
     imageInput: true,
     toolCalling: true,
     reasoningEfforts: ["low", "high", "max"],
@@ -187,7 +191,7 @@ test("mirrors the 2026-11-05 hosted catalog additions", () => {
   });
   assert.deepEqual(
     orderModels(["moonshotai/kimi-k3.1-pro", "moonshotai/kimi-k3"]),
-    ["moonshotai/kimi-k3", "moonshotai/kimi-k3.1-pro"],
+    ["moonshotai/kimi-k3.1-pro"],
   );
 });
 
@@ -200,7 +204,7 @@ test("mirrors the 2026-12-02 hosted catalog additions", () => {
     maxOutputTokens: 131_072,
     imageInput: false,
     toolCalling: true,
-    reasoningEfforts: ["none", "max"],
+    reasoningEfforts: ["max"],
     defaultReasoningEffort: "max",
     cost: { input: 1, cacheRead: 0.03, output: 3 },
   });
@@ -208,6 +212,25 @@ test("mirrors the 2026-12-02 hosted catalog additions", () => {
   // the bundled catalog and the picker even though the service still serves it.
   assert.equal(isRetiredModel("motif-technologies/motif-3"), true);
   assert.equal(FALLBACK_MODELS.includes("motif-technologies/motif-3" as never), false);
+});
+
+test("mirrors the 2026-12-16 hosted catalog additions", () => {
+  assert.deepEqual(getModelMetadata("deepseek-ai/deepseek-v4.1-flash-1214"), {
+    id: "deepseek-ai/deepseek-v4.1-flash-1214",
+    name: "DeepSeek V4.1 Flash 1214",
+    version: "unknown",
+    contextLength: 1_048_576,
+    maxOutputTokens: 393_216,
+    imageInput: true,
+    toolCalling: true,
+    reasoningEfforts: ["none", "low", "high", "xhigh", "max"],
+    defaultReasoningEffort: "high",
+    cost: { input: 0.3, cacheRead: 0.02, output: 0.6 },
+  });
+  // Kimi K3 is scheduled for end of support on 2027-01-05, so it leaves the
+  // bundled catalog and the picker ahead of the cutover.
+  assert.equal(isRetiredModel("moonshotai/kimi-k3"), true);
+  assert.equal(FALLBACK_MODELS.includes("moonshotai/kimi-k3" as never), false);
 });
 
 test("uses exactly the discovered catalog and advertised metadata", () => {
@@ -256,8 +279,8 @@ test("reads live reasoning_efforts and reasoning_effort_default verbatim", () =>
 
 test("falls back to per-model reasoning efforts when the live catalog omits them", () => {
   assert.deepEqual(getModelMetadata("google/gemma-4-31b-it").reasoningEfforts, ["none", "high"]);
-  assert.deepEqual(getModelMetadata("moonshotai/kimi-k3").reasoningEfforts, ["low", "high", "max"]);
-  assert.equal(getModelMetadata("moonshotai/kimi-k3").defaultReasoningEffort, "max");
+  assert.deepEqual(getModelMetadata("moonshotai/kimi-k3.1-pro").reasoningEfforts, ["low", "high", "max"]);
+  assert.equal(getModelMetadata("moonshotai/kimi-k3.1-pro").defaultReasoningEffort, "high");
   assert.equal(getModelMetadata("some-unknown-model").reasoningEfforts, undefined);
 });
 
@@ -315,7 +338,7 @@ test("keeps verified fallback capabilities ahead of secondary metadata", () => {
   assert.equal(enriched.description, "General coding model");
   assert.equal(enriched.imageInput, false);
   assert.equal(enriched.toolCalling, true);
-  assert.equal(enriched.maxOutputTokens, 384_000);
+  assert.equal(enriched.maxOutputTokens, 393_216);
   assert.equal(enriched.releaseDate, "2025-12-01");
 });
 
@@ -412,7 +435,7 @@ test("explicit live limits and capability exclusions survive enrichment", () => 
 });
 
 test("a live capability list can disable verified fallback reasoning and images", () => {
-  const [model] = orderModelMetadata([{ id: "moonshotai/kimi-k3", capabilities: ["chat"] }]);
+  const [model] = orderModelMetadata([{ id: "moonshotai/kimi-k3.1-pro", capabilities: ["chat"] }]);
   assert.equal(model.imageInput, false);
   assert.equal(model.toolCalling, false);
   assert.equal(model.reasoningEfforts, undefined);
