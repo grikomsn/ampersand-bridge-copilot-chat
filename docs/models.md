@@ -19,22 +19,22 @@ the hosted catalog snapshot; live values always win over bundled rows, and
 models.dev metadata fills gaps for unknown models without ever widening an
 authoritative live effort list.
 
-Snapshot checked against the hosted catalog on 2026-12-02.
+Snapshot checked against the hosted catalog on 2026-12-16.
 | Model | ID | Context | Max output | Image input | Reasoning efforts (default) |
 |---|---|---|---|---|---|
-| GPT OSS 120B | `openai/gpt-oss-120b` | 131K | 32K | — | low / medium / high (medium) |
+| GPT OSS 120B | `openai/gpt-oss-120b` | 131K | 131K | — | low / medium / high (medium) |
 | DeepSeek V4.1 Flash 1017 | `deepseek-ai/deepseek-v4.1-flash-1017` | 1M | 384K | ✓ | none / low / high / xhigh / max (high) |
+| DeepSeek V4.1 Flash 1214 | `deepseek-ai/deepseek-v4.1-flash-1214` | 1M | 384K | ✓ | none / low / high / xhigh / max (high) |
 | DeepSeek V4 Pro 0813 | `deepseek-ai/deepseek-v4-pro-0813` | 1M | 384K | — | none / high / max (high) |
-| Kimi K3 | `moonshotai/kimi-k3` | 1M | 131K | ✓ | low / high / max (max) |
-| Kimi K3.1 Pro | `moonshotai/kimi-k3.1-pro` | 1M | 131K | ✓ | low / high / max (high) |
+| Kimi K3.1 Pro | `moonshotai/kimi-k3.1-pro` | 1M | 1M | ✓ | low / high / max (high) |
 | GLM 5.3 Flash | `zai-org/glm-5.3-flash` | ~1M (1,048,550) | 131K | ✓ | low / high / max (max) |
 | GLM 5.3 | `zai-org/glm-5.3` | 1M | 131K | — | low / high / max (max) |
-| Gemma 4 31B IT | `google/gemma-4-31b-it` | 262K | 32K | ✓ | none / high (none) |
-| Qwen 3.8 27B | `qwen/qwen3.8-27b` | 262K | 32K | ✓ | none / low / medium / xhigh (xhigh) |
+| Gemma 4 31B IT | `google/gemma-4-31b-it` | 262K | 262K | ✓ | none / high (none) |
+| Qwen 3.8 27B | `qwen/qwen3.8-27b` | 262K | 131K | ✓ | none / low / medium / xhigh (xhigh) |
 | Muse Spark Open | `meta/muse-spark-open` | 1M | 922K | ✓ | low / medium / high / xhigh (xhigh) |
-| Amazon Ergo | `amazon-fmr/ergo` | 1M | 131K | — | none / max (max) |
+| Amazon Ergo | `amazon-fmr/ergo` | 1M | 131K | — | max (max) |
 
-DeepSeek V4 Flash, Kimi K2.7 Code, and GLM 5.2 were removed ahead of their 2026-10-27 end of support, DeepSeek V4.1 Flash after its 2026-11-06 end of support, Qwen 3.6 27B and DeepSeek V4 Pro ahead of their 2026-12-02 end of support, and Motif 3 ahead of its 2026-12-17 end of support. The recommended replacements are DeepSeek V4.1 Flash 1017 for DeepSeek flash models, DeepSeek V4 Pro 0813 for DeepSeek V4 Pro, Kimi K3 for Kimi, GLM 5.3 Flash for GLM, and Qwen 3.8 27B for Qwen; the service named no successor for Motif 3, so it simply leaves the picker. The extension filters the retired ids out of the picker, the inline-suggestion candidate list, and persisted per-credential snapshots rather than offering a model that no longer works.
+DeepSeek V4 Flash, Kimi K2.7 Code, and GLM 5.2 were removed ahead of their 2026-10-27 end of support, DeepSeek V4.1 Flash after its 2026-11-06 end of support, Qwen 3.6 27B and DeepSeek V4 Pro ahead of their 2026-12-02 end of support, Motif 3 ahead of its 2026-12-17 end of support, and Kimi K3 ahead of its 2027-01-05 end of support. The recommended replacements are DeepSeek V4.1 Flash 1017 for DeepSeek flash models, DeepSeek V4 Pro 0813 for DeepSeek V4 Pro, Kimi K3.1 Pro for Kimi, GLM 5.3 Flash for GLM, and Qwen 3.8 27B for Qwen; the service named no successor for Motif 3, so it simply leaves the picker. The extension filters the retired ids out of the picker, the inline-suggestion candidate list, and persisted per-credential snapshots rather than offering a model that no longer works.
 
 ## Reasoning efforts
 
@@ -43,8 +43,8 @@ picker shows a **Reasoning Effort** selection restricted to that list. The
 workspace default (`ampersandBridge.reasoningEffort`) is used when the model
 accepts it; otherwise the model's own default applies. Sending an unsupported
 effort fails upstream with an HTTP 400, so unsupported values are never sent.
-Kimi K3 accepts `low`, `high`, and `max` but not `none`, so inline suggestions
-recommend other models.
+Kimi K3.1 Pro accepts `low`, `high`, and `max` but not `none`, so inline
+suggestions recommend other models.
 
 ## Context window tiers
 
@@ -62,8 +62,8 @@ picker's price labels; live catalog pricing wins when present:
 |---|---|---|---|
 | `openai/gpt-oss-120b` | $0.15 | $0.08 | $0.60 |
 | `deepseek-ai/deepseek-v4.1-flash-1017` | $0.30 | $0.02 | $0.60 |
+| `deepseek-ai/deepseek-v4.1-flash-1214` | $0.30 | $0.02 | $0.60 |
 | `deepseek-ai/deepseek-v4-pro-0813` | $1.00 | $0.25 | $2.50 |
-| `moonshotai/kimi-k3` | $3.00 | $0.50 | $12.50 |
 | `moonshotai/kimi-k3.1-pro` | $2.00 | $0.20 | $10.00 |
 | `zai-org/glm-5.3-flash` | $0.15 | $0.03 | $0.50 |
 | `zai-org/glm-5.3` | $1.00 | $0.30 | $4.00 |
