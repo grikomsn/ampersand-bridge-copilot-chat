@@ -8,12 +8,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/grikomsn/ampersand-bridge-copilot-chat.git"
+    "url": "https://github.com/copilot-chat-userland/ampersand-bridge.git"
   },
   "bugs": {
-    "url": "https://github.com/grikomsn/ampersand-bridge-copilot-chat/issues"
+    "url": "https://github.com/copilot-chat-userland/ampersand-bridge/issues"
   },
-  "homepage": "https://github.com/grikomsn/ampersand-bridge-copilot-chat#readme",
+  "homepage": "https://github.com/copilot-chat-userland/ampersand-bridge#readme",
   "engines": {
     "vscode": "^1.125.0"
   },

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/grikomsn/ampersand-bridge-copilot-chat/main/assets/cover.jpg" alt="Ampersand Bridge and GitHub Copilot" width="960">
+  <img src="https://raw.githubusercontent.com/copilot-chat-userland/ampersand-bridge/main/assets/cover.jpg" alt="Ampersand Bridge and GitHub Copilot" width="960">
 </p>
 
 <h1 align="center">Ampersand Bridge for GitHub Copilot Chat</h1>
@@ -8,8 +8,8 @@
 
 <p align="center">
   <a href="https://marketplace.visualstudio.com/items?itemName=grikomsn.ampersand-bridge-copilot-chat"><img src="https://img.shields.io/visual-studio-marketplace/v/grikomsn.ampersand-bridge-copilot-chat?style=flat-square&logo=visualstudiocode&label=Marketplace" alt="Visual Studio Marketplace version"></a>
-  <a href="https://github.com/grikomsn/ampersand-bridge-copilot-chat/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/grikomsn/ampersand-bridge-copilot-chat/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status"></a>
-  <a href="https://github.com/grikomsn/ampersand-bridge-copilot-chat/blob/main/LICENSE"><img src="https://img.shields.io/github/license/grikomsn/ampersand-bridge-copilot-chat?style=flat-square" alt="MIT license"></a>
+  <a href="https://github.com/copilot-chat-userland/ampersand-bridge/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/copilot-chat-userland/ampersand-bridge/ci.yml?branch=main&style=flat-square&label=CI" alt="CI status"></a>
+  <a href="https://github.com/copilot-chat-userland/ampersand-bridge/blob/main/LICENSE"><img src="https://img.shields.io/github/license/copilot-chat-userland/ampersand-bridge?style=flat-square" alt="MIT license"></a>
 </p>
 
 This extension is a native VS Code `LanguageModelChatProvider`. It validates your ai& API key, discovers the hosted models available to it, and streams OpenAI-compatible chat completions directly from `https://api.aiand.com/v1` into Copilot Chat.
@@ -49,12 +49,12 @@ Context token counts are estimates. Tool-result text, tool arguments, thinking, 
 
 ## Related projects
 
-- [Codex Bridge for Copilot Chat](https://github.com/grikomsn/openai-oauth-copilot-chat) — Use OpenAI Codex models in Copilot Chat with a ChatGPT Plus or Pro subscription.
-- [Grok for GitHub Copilot Chat](https://github.com/grikomsn/grok-copilot-chat) — Use xAI Grok models directly from the GitHub Copilot Chat model picker.
+- [Codex Bridge for Copilot Chat](https://github.com/copilot-chat-userland/codex-bridge) — Use OpenAI Codex models in Copilot Chat with a ChatGPT Plus or Pro subscription.
+- [Grok for GitHub Copilot Chat](https://github.com/copilot-chat-userland/grok) — Use xAI Grok models directly from the GitHub Copilot Chat model picker.
 - [Inception for GitHub Copilot Chat](https://github.com/grikomsn/inception-copilot-chat) — Use Inception Mercury models directly from the GitHub Copilot Chat model picker.
-- [Ollama Cloud for GitHub Copilot Chat](https://github.com/grikomsn/ollama-cloud-copilot-chat) — Use Ollama Cloud models with native thinking and tool support.
-- [OpenCode for GitHub Copilot Chat](https://github.com/grikomsn/opencode-copilot-chat) — Use OpenCode Zen, Go, and Console models from the model picker.
-- [Orvix for GitHub Copilot Chat](https://github.com/grikomsn/orvix-copilot-chat) — Use Orvix managed and BYOK models directly from the GitHub Copilot Chat model picker.
+- [Ollama Cloud for GitHub Copilot Chat](https://github.com/copilot-chat-userland/ollama-cloud) — Use Ollama Cloud models with native thinking and tool support.
+- [OpenCode for GitHub Copilot Chat](https://github.com/copilot-chat-userland/opencode) — Use OpenCode Zen, Go, and Console models from the model picker.
+- [Orvix for GitHub Copilot Chat](https://github.com/copilot-chat-userland/orvix) — Use Orvix managed and BYOK models directly from the GitHub Copilot Chat model picker.
 - [Poolside for GitHub Copilot Chat](https://github.com/grikomsn/poolside-copilot-chat) — Use hosted Poolside coding models directly from the GitHub Copilot Chat model picker.
 
 Unofficial project; not affiliated with ai&, GitHub, or Microsoft. ai& usage limits and charges still apply. Licensed under [MIT](LICENSE).
