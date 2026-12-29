@@ -233,6 +233,22 @@ test("mirrors the 2026-12-16 hosted catalog additions", () => {
   assert.equal(FALLBACK_MODELS.includes("moonshotai/kimi-k3" as never), false);
 });
 
+test("mirrors the 2026-12-29 hosted catalog additions", () => {
+  assert.equal(FALLBACK_MODELS.includes("zai-org/glm-5.4"), true);
+  assert.deepEqual(getModelMetadata("zai-org/glm-5.4"), {
+    id: "zai-org/glm-5.4",
+    name: "GLM 5.4",
+    version: "unknown",
+    contextLength: 1_048_576,
+    maxOutputTokens: 131_072,
+    imageInput: true,
+    toolCalling: true,
+    reasoningEfforts: ["low", "high", "max"],
+    defaultReasoningEffort: "high",
+    cost: { input: 0.84, cacheRead: 0.154, output: 2.8 },
+  });
+});
+
 test("uses exactly the discovered catalog and advertised metadata", () => {
   assert.deepEqual(
     orderModelMetadata([
