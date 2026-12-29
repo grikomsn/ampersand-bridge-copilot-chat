@@ -19,7 +19,7 @@ the hosted catalog snapshot; live values always win over bundled rows, and
 models.dev metadata fills gaps for unknown models without ever widening an
 authoritative live effort list.
 
-Snapshot checked against the hosted catalog on 2026-12-16.
+Snapshot checked against the hosted catalog on 2026-12-29.
 | Model | ID | Context | Max output | Image input | Reasoning efforts (default) |
 |---|---|---|---|---|---|
 | GPT OSS 120B | `openai/gpt-oss-120b` | 131K | 131K | — | low / medium / high (medium) |
@@ -29,6 +29,7 @@ Snapshot checked against the hosted catalog on 2026-12-16.
 | Kimi K3.1 Pro | `moonshotai/kimi-k3.1-pro` | 1M | 1M | ✓ | low / high / max (high) |
 | GLM 5.3 Flash | `zai-org/glm-5.3-flash` | ~1M (1,048,550) | 131K | ✓ | low / high / max (max) |
 | GLM 5.3 | `zai-org/glm-5.3` | 1M | 131K | — | low / high / max (max) |
+| GLM 5.4 | `zai-org/glm-5.4` | 1M | 131K | ✓ | low / high / max (high) |
 | Gemma 4 31B IT | `google/gemma-4-31b-it` | 262K | 262K | ✓ | none / high (none) |
 | Qwen 3.8 27B | `qwen/qwen3.8-27b` | 262K | 131K | ✓ | none / low / medium / xhigh (xhigh) |
 | Muse Spark Open | `meta/muse-spark-open` | 1M | 922K | ✓ | low / medium / high / xhigh (xhigh) |
@@ -67,6 +68,7 @@ picker's price labels; live catalog pricing wins when present:
 | `moonshotai/kimi-k3.1-pro` | $2.00 | $0.20 | $10.00 |
 | `zai-org/glm-5.3-flash` | $0.15 | $0.03 | $0.50 |
 | `zai-org/glm-5.3` | $1.00 | $0.30 | $4.00 |
+| `zai-org/glm-5.4` | $0.84 | $0.154 | $2.80 |
 | `google/gemma-4-31b-it` | $0.20 | $0.05 | $0.50 |
 | `qwen/qwen3.8-27b` | $0.40 | $0.20 | $3.00 |
 | `meta/muse-spark-open` | $1.25 | $0.15 | $4.25 |

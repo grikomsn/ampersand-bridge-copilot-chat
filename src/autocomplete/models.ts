@@ -14,8 +14,9 @@
  * `deepseek-ai/deepseek-v4.1-flash`, `moonshotai/kimi-k2.7-code`,
  * `zai-org/glm-5.2`, `qwen/qwen3.6-27b`, `deepseek-ai/deepseek-v4-pro`,
  * `motif-technologies/motif-3`, `moonshotai/kimi-k3`) are not offered; their
- * replacements are listed instead. Amazon Ergo is deliberately absent until it
- * is measured, because every badge here reports a measured TTFB.
+ * replacements are listed instead. Amazon Ergo and GLM 5.4 are deliberately
+ * absent until they are measured, because every badge here reports a measured
+ * TTFB.
  *
  * Pure and unit-tested.
  */
