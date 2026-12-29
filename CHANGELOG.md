@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.7
+
+### Patch Changes
+
+- fb44c4f: Point repository, support, and documentation links at the new `copilot-chat-userland/ampersand-bridge` home. The Marketplace extension ID is unchanged.
+
 ## 2.1.6
 
 ### Patch Changes
