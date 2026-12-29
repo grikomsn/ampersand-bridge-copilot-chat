@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.8
+
+### Patch Changes
+
+- d769d4e: Add GLM 5.4 to the bundled catalog with its live limits, image input, reasoning efforts, and USD pricing.
+
 ## 2.1.7
 
 ### Patch Changes
